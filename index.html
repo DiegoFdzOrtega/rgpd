@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Estática | Cumplimiento RGPD & LSSI</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --card: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+
+        .container { max-width: 800px; margin: 50px auto; background: var(--card); padding: 40px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+
+        .badge { background: #dcfce7; color: #166534; padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 20px; }
+
+        h1 { font-size: 1.8rem; margin-bottom: 10px; color: #0f172a; }
+        p.desc { color: #64748b; margin-bottom: 30px; }
+
+        /* FORMULARIO */
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+        input, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; }
+        
+        /* BLOQUE RGPD */
+        .gdpr-container { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-top: 25px; border-left: 4px solid var(--primary); }
+        .checkbox-group { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+        .checkbox-group input { width: auto; margin-top: 5px; }
+        .checkbox-group span { font-size: 0.85rem; color: #334155; }
+        
+        .legal-info { font-size: 0.75rem; color: #64748b; margin-top: 15px; border-top: 1px solid #cbd5e1; padding-top: 10px; }
+
+        button { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: not-allowed; opacity: 0.5; transition: 0.3s; margin-top: 20px; }
+        button.active { opacity: 1; cursor: pointer; }
+
+        /* BANNER COOKIES */
+        #cookie-banner { position: fixed; bottom: 20px; left: 20px; right: 20px; background: #0f172a; color: white; padding: 20px; border-radius: 12px; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); z-index: 1000; transition: transform 0.5s ease; }
+        .cookie-btns { display: flex; gap: 10px; }
+        .btn-accept { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+        .btn-reject { background: transparent; color: white; border: 1px solid #475569; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+
+        footer { text-align: center; margin-top: 40px; font-size: 0.8rem; color: #94a3b8; }
+        footer a { color: var(--primary); text-decoration: none; margin: 0 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <span class="badge">🧪 DEMO ESTÁTICA</span>
+        <h1>Web con cumplimiento RGPD</h1>
+        <p class="desc">Ejemplo de formulario con consentimiento explícito y políticas legales vinculadas.</p>
+
+        <form id="mainForm">
+            <div class="form-group">
+                <label>Nombre completo</label>
+                <input type="text" placeholder="Ej. Juan Pérez" required>
+            </div>
+
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" placeholder="juan@ejemplo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mensaje</label>
+                <textarea rows="4" placeholder="Escribe tu consulta aquí..."></textarea>
+            </div>
+
+            <!-- CAPA 1 DE INFORMACIÓN RGPD -->
+            <div class="gdpr-container">
+                <label class="checkbox-group">
+                    <input type="checkbox" id="privacyCheck">
+                    <span>He leído y acepto la <a href="#" onclick="alert('Aquí iría el link a /privacidad')">Política de Privacidad</a> y el <a href="#" onclick="alert('Aquí iría el link a /aviso-legal')">Aviso Legal</a>.</span>
+                </label>
+
+                <div class="legal-info">
+                    <strong>Responsable:</strong> Tu Nombre o Proyecto S.L. | 
+                    <strong>Finalidad:</strong> Gestión de consultas web. | 
+                    <strong>Legitimación:</strong> Consentimiento del interesado. | 
+                    <strong>Derechos:</strong> Acceso, rectificación y supresión de datos.
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn" disabled>Enviar Formulario</button>
+        </form>
+    </div>
+
+    <!-- BANNER DE COOKIES (LSSI-CE) -->
+    <div id="cookie-banner">
+        <div>
+            <strong style="display:block; margin-bottom:5px;">🍪 Ajustes de cookies</strong>
+            <p style="font-size: 0.85rem; color: #94a3b8;">Utilizamos cookies propias para analizar tu navegación con fines estadísticos. Puedes aceptar todas o configurar tus preferencias.</p>
+        </div>
+        <div class="cookie-btns">
+            <button class="btn-accept" style="width:auto; margin:0;" onclick="handleCookies('accepted')">Aceptar todas</button>
+            <button class="btn-reject" style="width:auto; margin:0;" onclick="handleCookies('rejected')">Solo necesarias</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Proyecto Demo Legal - Todos los derechos reservados</p>
+        <div style="margin-top:10px;">
+            <a href="#">Aviso Legal</a> | <a href="#">Privacidad</a> | <a href="#">Cookies</a>
+        </div>
+    </footer>
+
+    <script>
+        // LÓGICA DEL FORMULARIO
+        const privacyCheck = document.getElementById('privacyCheck');
+        const submitBtn = document.getElementById('submitBtn');
+        const mainForm = document.getElementById('mainForm');
+
+        // Escuchar cambios en el checkbox
+        privacyCheck.addEventListener('change', function() {
+            if(this.checked) {
+                submitBtn.classList.add('active');
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.classList.remove('active');
+                submitBtn.disabled = true;
+            }
+        });
+
+        // Simular envío
+        mainForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("¡Éxito! Los datos se han procesado cumpliendo el RGPD (Simulación).");
+        });
+
+        // LÓGICA DE COOKIES
+        function handleCookies(status) {
+            localStorage.setItem('cookie_consent', status);
+            document.getElementById('cookie-banner').style.transform = 'translateY(200%)';
+            console.log("Estado de cookies guardado:", status);
+        }
+
+        // Comprobar si ya decidió antes
+        window.onload = () => {
+            if(localStorage.getItem('cookie_consent')) {
+                document.getElementById('cookie-banner').style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>

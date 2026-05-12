@@ -1,0 +1,140 @@
+:root {
+    --bg-main: #0a0b10;
+    --bg-card: rgba(23, 25, 35, 0.7);
+    --primary: #6366f1; /* Indigo Eléctrico */
+    --accent: #f97316; /* Naranja IA */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(249, 115, 22, 0.03) 0%, transparent 50%);
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+/* HEADER MODERNIZADO */
+.site-header {
+    background: rgba(10, 11, 16, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 1000;
+}
+
+.header-inner { height: 80px; display: flex; justify-content: space-between; align-items: center; }
+
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; }
+.brand img { height: 40px; filter: drop-shadow(0 0 8px var(--primary)); }
+.brand-name { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+
+.nav { display: flex; align-items: center; gap: 2rem; }
+.nav a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+.nav a:hover { color: var(--primary); }
+
+/* BOTONES 2026 */
+.btn {
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), #4338ca);
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+}
+
+/* HERO SECTION */
+.hero { padding: 120px 0 80px; position: relative; }
+.pill {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+    padding: 6px 16px;
+    border-radius: 100px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -2px; }
+
+.lead { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; }
+
+/* TARJETAS GLASSMORPHIC */
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem;
+    transition: 0.4s;
+}
+
+.card:hover {
+    border-color: rgba(99, 102, 241, 0.5);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* SOLUTIONS GRID */
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.solution-card h3 { color: var(--primary); margin-bottom: 1rem; }
+.bullets { list-style: none; }
+.bullets li { margin-bottom: 0.8rem; color: var(--text-muted); display: flex; align-items: start; gap: 10px; }
+.bullets li::before { content: "→"; color: var(--primary); }
+
+/* VIDEO SECTION */
+.video-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+}
+video { width: 100%; display: block; }
+
+/* FORMULARIO */
+.form { display: flex; flex-direction: column; gap: 1.5rem; }
+input, select, textarea {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+input:focus { border-color: var(--primary); background: rgba(255,255,255,0.07); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    .nav { display: none; }
+}
